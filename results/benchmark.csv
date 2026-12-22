@@ -1,0 +1,7 @@
+stage,format,file_gb,pred_weights_gb,pred_kv_gb,meas_mem_gb,pred_tps,meas_tps,p50_ms,p95_ms,quality,notes
+1,llama3.1:8b Q4_K_M, 4.92, 4.92,0.537,6.24,,,,,,"ctx 4096 assumed (num_ctx not set explicitly); overhead 0.78 GB; ollama ps 21%/79% CPU/GPU so 6.24 is total not GPU only; speed not measured yet (bandwidth run was CPU)"
+1,llama3.1:8b Q4_K_M, 4.92, 4.92,0.268,,,,,,,"prediction only at ctx 2048; model not reloaded"
+1,llama3.1:8b Q4_K_M, 4.92, 4.92,2.147,,,,,,,"prediction only at ctx 16384; predicted total 7.07 GB is above the 6.24 GB loaded so the real ctx was smaller"
+1,qwen2.5:1.5b Q4_K_M,0.99,0.99,0.059,,285,,,,,"prediction only at ctx 2048; speed ceiling 285 tok/s at 282 GB/s and 339 at 336 GB/s (spec range); the 14 GB/s from memory_calc was CPU bandwidth and is not used"
+1,qwen2.5:1.5b Q4_K_M,0.99,0.99,0.117,,285,,,,,"prediction only at ctx 4096; predicted file+KV 1.10 GB before overhead; speed ceiling 285 to 339 tok/s (spec range)"
+1,qwen2.5:1.5b Q4_K_M,0.99,0.99,0.470,,285,,,,,"prediction only at ctx 16384; predicted file+KV 1.46 GB before overhead; speed ceiling 285 to 339 tok/s (spec range)"
