@@ -1,0 +1,40 @@
+# tiny-llm-pipeline: fine-tune, shrink, serve, measure
+#
+# INSTALL ORDER (Windows, RTX 3060 laptop):
+#   1. CUDA build of torch FIRST (a plain `pip install torch` gives a CPU-only build on Windows):
+#      (use cu121 or cu126 if cu124 does not match your driver; check with `nvidia-smi`)
+#pip3 install torch --index-url https://download.pytorch.org/whl/cu135
+
+#   2. Then everything else:
+#        pip install -r requirements.txt
+#
+# Check it worked:
+#   python -c "import torch; print(torch.__version__, torch.cuda.is_available())"   -> must print True
+#
+# For exact versions of YOUR working setup, run `pip freeze > requirements-lock.txt`
+# and commit that file too. The lines below are minimum versions only.
+
+# --- core: model loading, QLoRA training, merging ---
+# torch (CUDA build) is installed in step 1 above, not from this file
+transformers>=4.56
+peft>=0.14
+accelerate>=1.0
+bitsandbytes>=0.45        # 4-bit NF4 loading + paged_adamw_8bit (Windows wheels exist since 0.43)
+safetensors>=0.4
+
+# --- evaluation, benchmarking, plots ---
+numpy
+matplotlib                # stage3_plots.py
+requests                  # stage4_eval.py (talks to the llama server), Ollama API calls in stage 1
+
+# --- tests ---
+pytest
+
+# --- NOT here on purpose ---
+# * triton: not available on Windows. Use `use_kernels=False` in from_pretrained
+#   (or `pip uninstall kernels`) if transformers tries to download liger-kernels.
+# * GGUF conversion: convert_hf_to_gguf.py comes from the llama.cpp source repo
+#   (git clone https://github.com/ggml-org/llama.cpp). If it complains about a
+#   missing module, install only that one (usually `gguf`, `sentencepiece`, `protobuf`)
+#   rather than its full requirements file, which would replace your CUDA torch.
+# * llama.exe / llama-server / llama-quantize: programs, not pip packages.

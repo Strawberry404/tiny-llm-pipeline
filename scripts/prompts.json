@@ -1,0 +1,34 @@
+{
+    "settings":{
+        "system" : "you are a helpful assistant",
+        "max_new_tokens":250,
+        "do_sample":false
+    },
+    "prompts":[
+        {
+      "id": "explain_kv_cache",
+      "kind": "short explanation",
+      "text": "In two sentences, explain what a KV cache is in a transformer language model."
+    },
+    {
+      "id": "weights_arithmetic",
+      "kind": "arithmetic reasoning",
+      "text": "A language model has 1.5 billion parameters, each stored as a 16-bit number. How many gigabytes do the weights take? Show the calculation briefly."
+    },
+    {
+      "id": "json_format",
+      "kind": "format compliance",
+      "text": "Return a JSON object with the keys name, role and skills (a list of three strings) describing a fictional robotics engineer. Output only the JSON and nothing else."
+    },
+    {
+      "id": "python_fibonacci",
+      "kind": "code",
+      "text": "Write a Python function that returns the n-th Fibonacci number using a loop, with a short docstring."
+    },
+    {
+      "id": "long_summary",
+      "kind": "long prompt (prefill)",
+      "text": "Summarize the following text in two sentences.\n\nWhen a language model generates text, it produces one token at a time. To produce each new token, the processor must read every weight of the model from memory, because each weight takes part in the calculation. For a small model on a modern graphics card, the arithmetic itself is quick, so the processor spends most of its time waiting for data to arrive from memory. This is why the speed of generation is limited by memory bandwidth, the number of gigabytes per second that can move from memory to the compute cores, and not by the raw number of operations per second the chip can perform. A model that has been compressed to four bits per weight is roughly four times smaller than the same model stored in sixteen bits, so the processor has about four times less data to read for every token, and generation becomes correspondingly faster. The prompt, in contrast, is processed all at once: many tokens share a single read of the weights, so this phase is limited by compute instead. Finally, the model keeps a cache of the keys and values of all previous tokens, which grows with the length of the conversation and also has to be stored in memory next to the weights."
+    }
+    ]
+}

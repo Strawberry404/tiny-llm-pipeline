@@ -1,0 +1,27 @@
+[
+  {
+    "id": "explain_kv_cache",
+    "seconds": 12.592994700011332,
+    "text": "A KV cache in a transformer language model is a type of memory that stores key-value pairs, allowing the model to quickly retrieve information and improve its performance."
+  },
+  {
+    "id": "weights_arithmetic",
+    "seconds": 95.97832230001222,
+    "text": "To determine how many gigabytes the weights of a language model take, we need to follow these steps:\n\n1. **Calculate the total number of parameters:**\n   The model has 1.5 billion parameters. Since 1 billion is equal to \\(10^9\\), we can write:\n   \\[\n   1.5 \\text{ billion} = 1.5 \\times 10^9\n   \\]\n\n2. **Determine the size of each parameter:**\n   Each parameter is stored as a 16-bit number. A 16-bit number can represent \\(2^{16}\\) different values. Calculating this:\n   \\[\n   2^{16} = 65536\n   \\]\n   So, each parameter is 65536 bits.\n\n3. **Convert the total number of bits to bytes:**\n   Since there are 8 bits in a byte, we convert the total number of bits to bytes:\n   \\[\n   1.5 \\times 10^9 \\text{ bits} \\times \\frac{1 \\text{ byte}}{8 \\text{ bits}} = 1.5 \\"
+  },
+  {
+    "id": "json_format",
+    "seconds": 16.021852099976968,
+    "text": "```json\n{\n  \"name\": \"Alex Johnson\",\n  \"role\": \"Robotics Engineer\",\n  \"skills\": [\n    \"Advanced Programming\",\n    \"Robotics Design\",\n    \"Electrical Engineering\"\n  ]\n}\n```"
+  },
+  {
+    "id": "python_fibonacci",
+    "seconds": 74.90348139998969,
+    "text": "Certainly! Below is a Python function that calculates the n-th Fibonacci number using a loop. The docstring provides a clear explanation of the function's purpose and usage.\n\n```python\ndef fibonacci(n):\n    \"\"\"\n    Calculate the n-th Fibonacci number using a loop.\n\n    Parameters:\n    n (int): The position in the Fibonacci sequence.\n\n    Returns:\n    int: The n-th Fibonacci number.\n    \"\"\"\n    if n <= 0:\n        return 0\n    elif n == 1:\n        return 1\n    \n    a, b = 0, 1\n    for _ in range(2, n + 1):\n        a, b = b, a + b\n    return b\n\n# Example usage:\nprint(fibonacci(10))  # Output: 55\n```\n\nThis function uses a loop to iteratively calculate the Fibonacci number. It starts with the base cases for `n = 0` and `n = 1`, and then iteratively computes the next Fibonacci number by adding the last two numbers in the sequence."
+  },
+  {
+    "id": "long_summary",
+    "seconds": 41.424190299992915,
+    "text": "When a language model generates text, it produces one token at a time, and the processor must read every weight of the model from memory to produce each new token. This process is limited by memory bandwidth, which is the number of gigabytes per second that can move from memory to the compute cores, rather than by the raw number of operations per second the chip can perform. A model that has been compressed to four bits per weight is roughly four times smaller than the same model stored in sixteen bits, so the processor has about four times less data to read for every token, and generation becomes correspondingly faster."
+  }
+]

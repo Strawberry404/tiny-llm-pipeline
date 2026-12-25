@@ -1,0 +1,1822 @@
+{
+  "val": {
+    "summary": {
+      "n": 150,
+      "format_ok": 0.84,
+      "field_acc": 0.9466666666666669,
+      "decode_tok_s_mean": 76.96366430138049
+    },
+    "examples": [
+      {
+        "id": "val-0",
+        "reply": "{\"name\": \"Rania Vidal\", \"role\": \"bakery owner\", \"city\": \"Milan\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-1",
+        "reply": "{\"name\": \"Victor Costa\", \"role\": \"teacher\", \"city\": \"Brussels\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-2",
+        "reply": "{\"name\": \"Samir Haddad\", \"role\": \"data engineer\", \"city\": \"Tunis\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-3",
+        "reply": "{\"name\": \"Elena Alaoui\", \"role\": \"translator\", \"city\": \"Casablanca\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-4",
+        "reply": "{\"name\": \"Sofia Haddou\", \"role\": \"lawyer\", \"city\": \"Madrid\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-5",
+        "reply": "{\"name\": \"Adam Saidi\", \"role\": \"pharmacist\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "val-6",
+        "reply": "{\"name\": \"Leo Garcia\", \"role\": \"chef\", \"city\": \"Berlin\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-7",
+        "reply": "{\"name\": \"Emma Quinn\", \"role\": \"electrician\", \"city\": \"Fes\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-8",
+        "reply": "{\"name\": \"Leo Khalil\", \"role\": \"translator\", \"city\": \"Paris\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-9",
+        "reply": "{\"name\": \"Nora Vidal\", \"role\": \"lawyer\", \"city\": \"Montreal\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-10",
+        "reply": "{\"name\": \"Adam Saidi\", \"role\": \"photographer\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "val-11",
+        "reply": "{\"name\": \"Hamza Martin\", \"role\": \"graphic designer\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "val-12",
+        "reply": "{\"name\": \"Lina Naciri\", \"role\": \"pharmacist\", \"city\": \"Lisbon\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-13",
+        "reply": "{\"name\": \"Amina Cherkaoui\", \"role\": \"pharmacist\", \"city\": \"Tangier\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-14",
+        "reply": "{\"name\": \"Laila Saidi\", \"role\": \"product manager\", \"city\": \"Toulouse\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-15",
+        "reply": "{\"name\": \"Samir Petit\", \"role\": \"photographer\", \"city\": \"Tetouan\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-16",
+        "reply": "{\"name\": \"Adam Saidi\", \"role\": \"journalist\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "val-17",
+        "reply": "{\"name\": \"Maya Alaoui\", \"role\": \"pharmacist\", \"city\": \"Toulouse\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-18",
+        "reply": "{\"name\": \"Mateo Weber\", \"role\": \"researcher\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "val-19",
+        "reply": "{\"name\": \"Anas Berrada\", \"role\": \"teacher\", \"city\": \"Barcelona\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-20",
+        "reply": "{\"name\": \"Clara Costa\", \"role\": \"product manager\", \"city\": \"Brussels\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-21",
+        "reply": "{\"name\": \"Mateo El Idrissi\", \"role\": \"photographer\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "val-22",
+        "reply": "{\"name\": \"Maya Idrissi\", \"role\": \"journalist\", \"city\": \"Lisbon\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-23",
+        "reply": "{\"name\": \"Zoe Alaoui\", \"role\": \"researcher\", \"city\": \"Casablanca\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-24",
+        "reply": "{\"name\": \"Hamza Fassi\", \"role\": \"chef\", \"city\": \"Tunis\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-25",
+        "reply": "{\"name\": \"Lina Yamani\", \"role\": \"translator\", \"city\": \"Tangier\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-26",
+        "reply": "{\"name\": \"Ibrahim Saidi\", \"role\": \"translator\", \"city\": \"Amsterdam\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-27",
+        "reply": "{\"name\": \"Zoe Alaoui\", \"role\": \"civil engineer\", \"city\": \"Fes\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-28",
+        "reply": "{\"name\": \"Chloe Saidi\", \"role\": \"translator\", \"city\": \"Madrid\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-29",
+        "reply": "{\"name\": \"Rayan Jaber\", \"role\": \"electrician\", \"city\": \"Tetouan\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-30",
+        "reply": "{\"name\": \"Clara Costa\", \"role\": \"teacher\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "val-31",
+        "reply": "{\"name\": \"Karim Quinn\", \"role\": \"graphic designer\", \"city\": \"Cairo\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-32",
+        "reply": "{\"name\": \"Karim El Idrissi\", \"role\": \"civil engineer\", \"city\": \"Lille\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-33",
+        "reply": "{\"name\": \"Leo Garcia\", \"role\": \"journalist\", \"city\": \"Lisbon\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-34",
+        "reply": "{\"name\": \"Emma Jaber\", \"role\": \"nurse\", \"city\": \"Madrid\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-35",
+        "reply": "{\"name\": \"Ibrahim Saidi\", \"role\": \"product manager\", \"city\": \"Tetouan\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-36",
+        "reply": "{\"name\": \"Sofia Haddou\", \"role\": \"electrician\", \"city\": \"Berlin\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-37",
+        "reply": "{\"name\": \"Bilal Tazi\", \"role\": \"civil engineer\", \"city\": \"Dubai\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-38",
+        "reply": "{\"name\": \"Lucas Bernard\", \"role\": \"chef\", \"city\": \"Berlin\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-39",
+        "reply": "{\"name\": \"Laila Berrada\", \"role\": \"researcher\", \"city\": \"Brussels\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-40",
+        "reply": "{\"name\": \"Rania Vidal\", \"role\": \"graphic designer\", \"city\": \"Dubai\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-41",
+        "reply": "{\"name\": \"Sara Alaoui\", \"role\": \"researcher\", \"city\": \"Lyon\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-42",
+        "reply": "{\"name\": \"Lucas Idrissi\", \"role\": \"accountant\", \"city\": \"Marrakech\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-43",
+        "reply": "{\"name\": \"Lucas Bernard\", \"role\": \"chef\", \"city\": \"Cairo\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-44",
+        "reply": "{\"name\": \"Emma Quinn\", \"role\": \"product manager\", \"city\": \"Toulouse\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-45",
+        "reply": "{\"name\": \"Samir Berrada\", \"role\": \"mechanic\", \"city\": \"Lisbon\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-46",
+        "reply": "{\"name\": \"Amina Dubois\", \"role\": \"architect\", \"city\": \"Dubai\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-47",
+        "reply": "{\"name\": \"Omar Saidi\", \"role\": \"photographer\", \"city\": \"Agadir\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-48",
+        "reply": "{\"name\": \"Mateo Tazi\", \"role\": \"data engineer\", \"city\": \"Agadir\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-49",
+        "reply": "{\"name\": \"Ibrahim Saidi\", \"role\": \"architect\", \"city\": \"Tetouan\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-50",
+        "reply": "{\"name\": \"Leo Khalil\", \"role\": \"lawyer\", \"city\": \"Marrakech\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-51",
+        "reply": "{\"name\": \"Nadia Khalil\", \"role\": \"nurse\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "val-52",
+        "reply": "{\"name\": \"Sofia Yamani\", \"role\": \"electrician\", \"city\": \"Montreal\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-53",
+        "reply": "{\"name\": \"Samir Bernard\", \"role\": \"electrician\", \"city\": \"Marrakech\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-54",
+        "reply": "{\"name\": \"Anas Jaber\", \"role\": \"translator\", \"city\": \"Lille\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-55",
+        "reply": "{\"name\": \"Youssef Petit\", \"role\": \"backend developer\", \"city\": \"Madrid\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-56",
+        "reply": "{\"name\": \"Zoe Alaoui\", \"role\": \"journalist\", \"city\": \"Fes\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-57",
+        "reply": "{\"name\": \"Sofia Yamani\", \"role\": \"dentist\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "val-58",
+        "reply": "{\"name\": \"Omar Urbain\", \"role\": \"photographer\", \"city\": \"Lille\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-59",
+        "reply": "{\"name\": \"Mateo El Idrissi\", \"role\": \"backend developer\", \"city\": \"Toulouse\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-60",
+        "reply": "{\"name\": \"Leo Petit\", \"role\": \"data engineer\", \"city\": \"Vienna\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-61",
+        "reply": "{\"name\": \"Sofia Alaoui\", \"role\": \"lawyer\", \"city\": \"Brussels\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-62",
+        "reply": "{\"name\": \"Anas Jaber\", \"role\": \"backend developer\", \"city\": \"Lyon\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-63",
+        "reply": "{\"name\": \"Sofia Jaber\", \"role\": \"accountant\", \"city\": \"Vienna\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-64",
+        "reply": "{\"name\": \"Daniel Dubois\", \"role\": \"teacher\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "val-65",
+        "reply": "{\"name\": \"Hamza Fassi\", \"role\": \"researcher\", \"city\": \"Agadir\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-66",
+        "reply": "{\"name\": \"Karim Tazi\", \"role\": \"translator\", \"city\": \"Cairo\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-67",
+        "reply": "{\"name\": \"Sofia Naciri\", \"role\": \"photographer\", \"city\": \"Munich\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-68",
+        "reply": "{\"name\": \"Felix Berrada\", \"role\": \"translator\", \"city\": \"Marrakech\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-69",
+        "reply": "{\"name\": \"Zoe Alaoui\", \"role\": \"journalist\", \"city\": \"Marrakech\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-70",
+        "reply": "{\"name\": \"Lucas Bernard\", \"role\": \"photographer\", \"city\": \"Munich\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-71",
+        "reply": "{\"name\": \"Ines Jaber\", \"role\": \"pharmacist\", \"city\": \"Dubai\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-72",
+        "reply": "{\"name\": \"Samir Costa\", \"role\": \"chef\", \"city\": \"Fes\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-73",
+        "reply": "{\"name\": \"Anas Berrada\", \"role\": \"mechanic\", \"city\": \"Tangier\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-74",
+        "reply": "{\"name\": \"Salma Ouazzani\", \"role\": \"accountant\", \"city\": \"Agadir\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-75",
+        "reply": "{\"name\": \"Rania Haddad\", \"role\": \"product manager\", \"city\": \"Lille\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-76",
+        "reply": "{\"name\": \"Samir Petit\", \"role\": \"architect\", \"city\": \"Vienna\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-77",
+        "reply": "{\"name\": \"Lucas Haddad\", \"role\": \"architect\", \"city\": \"Paris\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-78",
+        "reply": "{\"name\": \"Amina Idrissi\", \"role\": \"graphic designer\", \"city\": \"Montreal\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-79",
+        "reply": "{\"name\": \"Sara Alaoui\", \"role\": \"photographer\", \"city\": \"Toulouse\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-80",
+        "reply": "{\"name\": \"Maya Garcia\", \"role\": \"architect\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "val-81",
+        "reply": "{\"name\": \"Emma Haddou\", \"role\": \"teacher\", \"city\": \"Cairo\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-82",
+        "reply": "{\"name\": \"Mehdi Lambert\", \"role\": \"dentist\", \"city\": \"Lisbon\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-83",
+        "reply": "{\"name\": \"Rayan Urbain\", \"role\": \"civil engineer\", \"city\": \"Brussels\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-84",
+        "reply": "{\"name\": \"Sofia Haddou\", \"role\": \"translator\", \"city\": \"Berlin\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-85",
+        "reply": "{\"name\": \"Amina Dubois\", \"role\": \"product manager\", \"city\": \"Montreal\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-86",
+        "reply": "{\"name\": \"Leo Khalil\", \"role\": \"backend developer\", \"city\": \"Montreal\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-87",
+        "reply": "{\"name\": \"Nora Haddou\", \"role\": \"pharmacist\", \"city\": \"Marrakech\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-88",
+        "reply": "{\"name\": \"Victor Costa\", \"role\": \"backend developer\", \"city\": \"Tunis\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-89",
+        "reply": "{\"name\": \"Youssef Petit\", \"role\": \"graphic designer\", \"city\": \"Berlin\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-90",
+        "reply": "{\"name\": \"Mehdi Haddou\", \"role\": \"product manager\", \"city\": \"Montreal\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-91",
+        "reply": "{\"name\": \"Nora Berrada\", \"role\": \"architect\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "val-92",
+        "reply": "{\"name\": \"Mehdi Lambert\", \"role\": \"data engineer\", \"city\": \"Barcelona\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-93",
+        "reply": "{\"name\": \"Sara Petit\", \"role\": \"civil engineer\", \"city\": \"Cairo\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-94",
+        "reply": "{\"name\": \"Emma Quinn\", \"role\": \"dentist\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "val-95",
+        "reply": "{\"name\": \"Clara Costa\", \"role\": \"accountant\", \"city\": \"Vienna\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-96",
+        "reply": "{\"name\": \"Lina Cherkaoui\", \"role\": \"teacher\", \"city\": \"Tetouan\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-97",
+        "reply": "{\"name\": \"Rania Vidal\", \"role\": \"data engineer\", \"city\": \"Lille\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-98",
+        "reply": "{\"name\": \"Anas Berrada\", \"role\": \"bakery owner\", \"city\": \"Vienna\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-99",
+        "reply": "{\"name\": \"Mateo Tazi\", \"role\": \"teacher\", \"city\": \"Munich\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-100",
+        "reply": "{\"name\": \"Karim Quinn\", \"role\": \"architect\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "val-101",
+        "reply": "{\"name\": \"Tariq Moreau\", \"role\": \"backend developer\", \"city\": \"Tunis\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-102",
+        "reply": "{\"name\": \"Rayan Weber\", \"role\": \"journalist\", \"city\": \"Lille\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-103",
+        "reply": "{\"name\": \"Samir Berrada\", \"role\": \"nurse\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "val-104",
+        "reply": "{\"name\": \"Felix Haddou\", \"role\": \"nurse\", \"city\": \"Lyon\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-105",
+        "reply": "{\"name\": \"Laila Haddou\", \"role\": \"bakery owner\", \"city\": \"Paris\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-106",
+        "reply": "{\"name\": \"Omar Idrissi\", \"role\": \"lawyer\", \"city\": \"Berlin\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-107",
+        "reply": "{\"name\": \"Amina Cherkaoui\", \"role\": \"graphic designer\", \"city\": \"Marrakech\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-108",
+        "reply": "{\"name\": \"Hugo Berrada\", \"role\": \"lawyer\", \"city\": \"Rabat\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-109",
+        "reply": "{\"name\": \"Anas Petit\", \"role\": \"bakery owner\", \"city\": \"Fes\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-110",
+        "reply": "{\"name\": \"Salma Alaoui\", \"role\": \"pharmacist\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "val-111",
+        "reply": "{\"name\": \"Maya Ouazzani\", \"role\": \"product manager\", \"city\": \"Amsterdam\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-112",
+        "reply": "{\"name\": \"Karim Vidal\", \"role\": \"lawyer\", \"city\": \"Tunis\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-113",
+        "reply": "{\"name\": \"Anas Berrada\", \"role\": \"backend developer\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "val-114",
+        "reply": "{\"name\": \"Sofia Haddou\", \"role\": \"graphic designer\", \"city\": \"Barcelona\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-115",
+        "reply": "{\"name\": \"Lina Naciri\", \"role\": \"teacher\", \"city\": \"Amsterdam\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-116",
+        "reply": "{\"name\": \"Elena Moreau\", \"role\": \"architect\", \"city\": \"Paris\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-117",
+        "reply": "{\"name\": \"Bilal Benali\", \"role\": \"teacher\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "val-118",
+        "reply": "{\"name\": \"Sara Ouazzani\", \"role\": \"photographer\", \"city\": \"Lille\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-119",
+        "reply": "{\"name\": \"Leo Martin\", \"role\": \"researcher\", \"city\": \"Lyon\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-120",
+        "reply": "{\"name\": \"Victor Urbain\", \"role\": \"bakery owner\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "val-121",
+        "reply": "{\"name\": \"Chloe Martin\", \"role\": \"teacher\", \"city\": \"Marrakech\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-122",
+        "reply": "{\"name\": \"Tariq Rossi\", \"role\": \"translator\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "val-123",
+        "reply": "{\"name\": \"Leo Petit\", \"role\": \"pharmacist\", \"city\": \"Tangier\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-124",
+        "reply": "{\"name\": \"Sara Ouazzani\", \"role\": \"chef\", \"city\": \"Tunis\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-125",
+        "reply": "{\"name\": \"Emma Petit\", \"role\": \"electrician\", \"city\": \"Tetouan\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-126",
+        "reply": "{\"name\": \"Nora Haddad\", \"role\": \"bakery owner\", \"city\": \"Brussels\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-127",
+        "reply": "{\"name\": \"Victor Costa\", \"role\": \"bakery owner\", \"city\": \"Munich\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-128",
+        "reply": "{\"name\": \"Ines Jaber\", \"role\": \"architect\", \"city\": \"Tangier\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-129",
+        "reply": "{\"name\": \"Leo Martin\", \"role\": \"bakery owner\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "val-130",
+        "reply": "{\"name\": \"Clara Quinn\", \"role\": \"dentist\", \"city\": \"Rabat\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-131",
+        "reply": "{\"name\": \"Nora Yamani\", \"role\": \"backend developer\", \"city\": \"Milan\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-132",
+        "reply": "{\"name\": \"Amina Dubois\", \"role\": \"bakery owner\", \"city\": \"Munich\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-133",
+        "reply": "{\"name\": \"Salma Ouazzani\", \"role\": \"chef\", \"city\": \"Paris\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-134",
+        "reply": "{\"name\": \"Hugo Idrissi\", \"role\": \"backend developer\", \"city\": \"Brussels\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-135",
+        "reply": "{\"name\": \"Mehdi Rossi\", \"role\": \"chef\", \"city\": \"Milan\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-136",
+        "reply": "{\"name\": \"Emma Naciri\", \"role\": \"translator\", \"city\": \"Munich\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-137",
+        "reply": "{\"name\": \"Mateo Tazi\", \"role\": \"chef\", \"city\": \"Rabat\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-138",
+        "reply": "{\"name\": \"Salma Haddou\", \"role\": \"lawyer\", \"city\": \"Milan\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-139",
+        "reply": "{\"name\": \"Mateo Weber\", \"role\": \"bakery owner\", \"city\": \"Casablanca\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-140",
+        "reply": "{\"name\": \"Meriem Berrada\", \"role\": \"data engineer\", \"city\": \"Cairo\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-141",
+        "reply": "{\"name\": \"Emma Haddou\", \"role\": \"architect\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "val-142",
+        "reply": "{\"name\": \"Leo Khalil\", \"role\": \"product manager\", \"city\": \"Agadir\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-143",
+        "reply": "{\"name\": \"Amina Dubois\", \"role\": \"bakery owner\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "val-144",
+        "reply": "{\"name\": \"Mateo Weber\", \"role\": \"architect\", \"city\": \"Barcelona\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-145",
+        "reply": "{\"name\": \"Meriem Berrada\", \"role\": \"lawyer\", \"city\": \"Agadir\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-146",
+        "reply": "{\"name\": \"Sofia Haddad\", \"role\": \"nurse\", \"city\": \"Brussels\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-147",
+        "reply": "{\"name\": \"Omar Jaber\", \"role\": \"researcher\", \"city\": \"Agadir\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-148",
+        "reply": "{\"name\": \"Lina Cherkaoui\", \"role\": \"graphic designer\", \"city\": \"Lyon\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "val-149",
+        "reply": "{\"name\": \"Ibrahim Petit\", \"role\": \"dentist\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      }
+    ]
+  },
+  "test": {
+    "summary": {
+      "n": 150,
+      "format_ok": 0.82,
+      "field_acc": 0.94,
+      "decode_tok_s_mean": 77.55692428951893
+    },
+    "examples": [
+      {
+        "id": "test-0",
+        "reply": "{\"name\": \"Anas Haddad\", \"role\": \"accountant\", \"city\": \"Toulouse\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-1",
+        "reply": "{\"name\": \"Samir Tazi\", \"role\": \"researcher\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "test-2",
+        "reply": "{\"name\": \"Maya Costa\", \"role\": \"dentist\", \"city\": \"Vienna\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-3",
+        "reply": "{\"name\": \"Amina Garcia\", \"role\": \"product manager\", \"city\": \"Agadir\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-4",
+        "reply": "{\"name\": \"Omar Bernard\", \"role\": \"teacher\", \"city\": \"Berlin\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-5",
+        "reply": "{\"name\": \"Lina Vidal\", \"role\": \"teacher\", \"city\": \"Toulouse\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-6",
+        "reply": "{\"name\": \"Maya Ziani\", \"role\": \"graphic designer\", \"city\": \"Dubai\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-7",
+        "reply": "{\"name\": \"Tariq Haddad\", \"role\": \"data engineer\", \"city\": \"Lisbon\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-8",
+        "reply": "{\"name\": \"Hugo Urbain\", \"role\": \"translator\", \"city\": \"Fes\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-9",
+        "reply": "{\"name\": \"Sofia El Idrissi\", \"role\": \"civil engineer\", \"city\": \"Tetouan\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-10",
+        "reply": "{\"name\": \"Felix Petit\", \"role\": \"electrician\", \"city\": \"Marrakech\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-11",
+        "reply": "{\"name\": \"Anas Saidi\", \"role\": \"teacher\", \"city\": \"Lyon\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-12",
+        "reply": "{\"name\": \"Ibrahim Jaber\", \"role\": \"graphic designer\", \"city\": \"Berlin\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-13",
+        "reply": "{\"name\": \"Maya Ziani\", \"role\": \"architect\", \"city\": \"Paris\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-14",
+        "reply": "{\"name\": \"Karim Berrada\", \"role\": \"pharmacist\", \"city\": \"Cairo\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-15",
+        "reply": "{\"name\": \"Bilal Urbain\", \"role\": \"photographer\", \"city\": \"Toulouse\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-16",
+        "reply": "{\"name\": \"Tariq Haddad\", \"role\": \"photographer\", \"city\": \"Brussels\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-17",
+        "reply": "{\"name\": \"Lina Saidi\", \"role\": \"backend developer\", \"city\": \"Tangier\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-18",
+        "reply": "{\"name\": \"Tariq Quinn\", \"role\": \"researcher\", \"city\": \"Montreal\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-19",
+        "reply": "{\"name\": \"Rania Dubois\", \"role\": \"translator\", \"city\": \"Munich\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-20",
+        "reply": "{\"name\": \"Samir Urbain\", \"role\": \"electrician\", \"city\": \"Tetouan\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-21",
+        "reply": "{\"name\": \"Leo Haddad\", \"role\": \"lawyer\", \"city\": \"Lyon\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-22",
+        "reply": "{\"name\": \"Lina Petit\", \"role\": \"chef\", \"city\": \"Lille\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-23",
+        "reply": "{\"name\": \"Felix Petit\", \"role\": \"accountant\", \"city\": \"Vienna\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-24",
+        "reply": "{\"name\": \"Zoe Yamani\", \"role\": \"graphic designer\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "test-25",
+        "reply": "{\"name\": \"Nora Petit\", \"role\": \"architect\", \"city\": \"Brussels\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-26",
+        "reply": "{\"name\": \"Felix Lambert\", \"role\": \"dentist\", \"city\": \"Fes\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-27",
+        "reply": "{\"name\": \"Anas Haddad\", \"role\": \"researcher\", \"city\": \"Lille\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-28",
+        "reply": "{\"name\": \"Tariq Quinn\", \"role\": \"data engineer\", \"city\": \"Casablanca\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-29",
+        "reply": "{\"name\": \"Lina Khalil\", \"role\": \"bakery owner\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "test-30",
+        "reply": "{\"name\": \"Salma Haddad\", \"role\": \"pharmacist\", \"city\": \"Lisbon\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-31",
+        "reply": "{\"name\": \"Meriem Urbain\", \"role\": \"graphic designer\", \"city\": \"Berlin\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-32",
+        "reply": "{\"name\": \"Ibrahim Jaber\", \"role\": \"dentist\", \"city\": \"Montreal\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-33",
+        "reply": "{\"name\": \"Meriem Naciri\", \"role\": \"graphic designer\", \"city\": \"Dubai\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-34",
+        "reply": "{\"name\": \"Nora Jaber\", \"role\": \"civil engineer\", \"city\": \"Madrid\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-35",
+        "reply": "{\"name\": \"Mehdi Urbain\", \"role\": \"data engineer\", \"city\": \"Munich\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-36",
+        "reply": "{\"name\": \"Hugo Urbain\", \"role\": \"electrician\", \"city\": \"Vienna\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-37",
+        "reply": "{\"name\": \"Ibrahim Khalil\", \"role\": \"data engineer\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "test-38",
+        "reply": "{\"name\": \"Anas Benali\", \"role\": \"product manager\", \"city\": \"Lille\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-39",
+        "reply": "{\"name\": \"Maya Berrada\", \"role\": \"accountant\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "test-40",
+        "reply": "{\"name\": \"Anas Vidal\", \"role\": \"teacher\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "test-41",
+        "reply": "{\"name\": \"Anas Moreau\", \"role\": \"data engineer\", \"city\": \"Vienna\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-42",
+        "reply": "{\"name\": \"Nora Martin\", \"role\": \"graphic designer\", \"city\": \"Agadir\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-43",
+        "reply": "{\"name\": \"Amina Naciri\", \"role\": \"backend developer\", \"city\": \"Agadir\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-44",
+        "reply": "{\"name\": \"Bilal Urbain\", \"role\": \"pharmacist\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "test-45",
+        "reply": "{\"name\": \"Meriem Naciri\", \"role\": \"accountant\", \"city\": \"Paris\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-46",
+        "reply": "{\"name\": \"Daniel Ouazzani\", \"role\": \"product manager\", \"city\": \"Cairo\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-47",
+        "reply": "{\"name\": \"Felix Yamani\", \"role\": \"electrician\", \"city\": \"Toulouse\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-48",
+        "reply": "{\"name\": \"Nadia Ouazzani\", \"role\": \"civil engineer\", \"city\": \"Lille\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-49",
+        "reply": "{\"name\": \"Anas Haddad\", \"role\": \"researcher\", \"city\": \"Lille\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-50",
+        "reply": "{\"name\": \"Felix Cherkaoui\", \"role\": \"product manager\", \"city\": \"Berlin\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-51",
+        "reply": "{\"name\": \"Bilal Quinn\", \"role\": \"chef\", \"city\": \"Tangier\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-52",
+        "reply": "{\"name\": \"Tariq Lambert\", \"role\": \"graphic designer\", \"city\": \"Paris\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-53",
+        "reply": "{\"name\": \"Chloe Khalil\", \"role\": \"accountant\", \"city\": \"Munich\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-54",
+        "reply": "{\"name\": \"Felix Costa\", \"role\": \"researcher\", \"city\": \"Dubai\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-55",
+        "reply": "{\"name\": \"Amina Yamani\", \"role\": \"journalist\", \"city\": \"Tunis\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-56",
+        "reply": "{\"name\": \"Ines Haddou\", \"role\": \"dentist\", \"city\": \"Munich\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-57",
+        "reply": "{\"name\": \"Leo Urbain\", \"role\": \"researcher\", \"city\": \"Paris\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-58",
+        "reply": "{\"name\": \"Rayan Rossi\", \"role\": \"dentist\", \"city\": \"Dubai\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-59",
+        "reply": "{\"name\": \"Bilal Garcia\", \"role\": \"graphic designer\", \"city\": \"Dubai\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-60",
+        "reply": "{\"name\": \"Hamza Saidi\", \"role\": \"accountant\", \"city\": \"Paris\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-61",
+        "reply": "{\"name\": \"Felix Cherkaoui\", \"role\": \"chef\", \"city\": \"Dubai\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-62",
+        "reply": "{\"name\": \"Elena Urbain\", \"role\": \"bakery owner\", \"city\": \"Marrakech\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-63",
+        "reply": "{\"name\": \"Anas Khalil\", \"role\": \"journalist\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "test-64",
+        "reply": "{\"name\": \"Elena Urbain\", \"role\": \"translator\", \"city\": \"Lille\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-65",
+        "reply": "{\"name\": \"Felix Idrissi\", \"role\": \"nurse\", \"city\": \"Lille\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-66",
+        "reply": "{\"name\": \"Adam Naciri\", \"role\": \"pharmacist\", \"city\": \"Lille\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-67",
+        "reply": "{\"name\": \"Emma Martin\", \"role\": \"civil engineer\", \"city\": \"Rabat\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-68",
+        "reply": "{\"name\": \"Aisha Idrissi\", \"role\": \"architect\", \"city\": \"Rabat\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-69",
+        "reply": "{\"name\": \"Nadia Saidi\", \"role\": \"product manager\", \"city\": \"Milan\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-70",
+        "reply": "{\"name\": \"Hamza Tazi\", \"role\": \"nurse\", \"city\": \"Cairo\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-71",
+        "reply": "{\"name\": \"Lina Lambert\", \"role\": \"photographer\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "test-72",
+        "reply": "{\"name\": \"Lina Weber\", \"role\": \"nurse\", \"city\": \"Agadir\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-73",
+        "reply": "{\"name\": \"Mehdi El Idrissi\", \"role\": \"pharmacist\", \"city\": \"Barcelona\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-74",
+        "reply": "{\"name\": \"Salma Rossi\", \"role\": \"bakery owner\", \"city\": \"Paris\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-75",
+        "reply": "{\"name\": \"Meriem Petit\", \"role\": \"data engineer\", \"city\": \"Berlin\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-76",
+        "reply": "{\"name\": \"Anas Saidi\", \"role\": \"accountant\", \"city\": \"Agadir\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-77",
+        "reply": "{\"name\": \"Felix Petit\", \"role\": \"electrician\", \"city\": \"Agadir\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-78",
+        "reply": "{\"name\": \"Zoe Ouazzani\", \"role\": \"product manager\", \"city\": \"Vienna\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-79",
+        "reply": "{\"name\": \"Sofia Bernard\", \"role\": \"bakery owner\", \"city\": \"Marrakech\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-80",
+        "reply": "{\"name\": \"Tariq Alaoui\", \"role\": \"product manager\", \"city\": \"Vienna\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-81",
+        "reply": "{\"name\": \"Sara Fassi\", \"role\": \"chef\", \"city\": \"Rabat\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-82",
+        "reply": "{\"name\": \"Anas Khalil\", \"role\": \"electrician\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "test-83",
+        "reply": "{\"name\": \"Lucas Quinn\", \"role\": \"backend developer\", \"city\": \"Berlin\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-84",
+        "reply": "{\"name\": \"Clara Bernard\", \"role\": \"product manager\", \"city\": \"Tangier\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-85",
+        "reply": "{\"name\": \"Sofia Costa\", \"role\": \"civil engineer\", \"city\": \"Paris\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-86",
+        "reply": "{\"name\": \"Mehdi Idrissi\", \"role\": \"backend developer\", \"city\": \"Milan\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-87",
+        "reply": "{\"name\": \"Zoe Tazi\", \"role\": \"chef\", \"city\": \"Rabat\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-88",
+        "reply": "{\"name\": \"Felix Costa\", \"role\": \"chef\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "test-89",
+        "reply": "{\"name\": \"Noah Garcia\", \"role\": \"lawyer\", \"city\": \"Lisbon\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-90",
+        "reply": "{\"name\": \"Meriem Petit\", \"role\": \"lawyer\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "test-91",
+        "reply": "{\"name\": \"Maya Tazi\", \"role\": \"product manager\", \"city\": \"Rabat\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-92",
+        "reply": "{\"name\": \"Elena Haddou\", \"role\": \"pharmacist\", \"city\": \"Vienna\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-93",
+        "reply": "{\"name\": \"Mehdi Urbain\", \"role\": \"product manager\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "test-94",
+        "reply": "{\"name\": \"Meriem Costa\", \"role\": \"graphic designer\", \"city\": \"Rabat\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-95",
+        "reply": "{\"name\": \"Mehdi Idrissi\", \"role\": \"data engineer\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "test-96",
+        "reply": "{\"name\": \"Sofia Dubois\", \"role\": \"translator\", \"city\": \"Marrakech\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-97",
+        "reply": "{\"name\": \"Amina Garcia\", \"role\": \"mechanic\", \"city\": \"Dubai\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-98",
+        "reply": "{\"name\": \"Nadia Garcia\", \"role\": \"lawyer\", \"city\": \"Marrakech\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-99",
+        "reply": "{\"name\": \"Mehdi Dubois\", \"role\": \"civil engineer\", \"city\": \"Rabat\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-100",
+        "reply": "{\"name\": \"Salma Idrissi\", \"role\": \"architect\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "test-101",
+        "reply": "{\"name\": \"Amina Naciri\", \"role\": \"graphic designer\", \"city\": \"Montreal\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-102",
+        "reply": "{\"name\": \"Elena Haddad\", \"role\": \"nurse\", \"city\": \"Paris\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-103",
+        "reply": "{\"name\": \"Felix Ziani\", \"role\": \"teacher\", \"city\": \"Tunis\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-104",
+        "reply": "{\"name\": \"Emma Yamani\", \"role\": \"product manager\", \"city\": \"Casablanca\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-105",
+        "reply": "{\"name\": \"Sara El Idrissi\", \"role\": \"pharmacist\", \"city\": \"Fes\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-106",
+        "reply": "{\"name\": \"Rayan Rossi\", \"role\": \"photographer\", \"city\": \"Milan\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-107",
+        "reply": "{\"name\": \"Adam Weber\", \"role\": \"lawyer\", \"city\": \"Milan\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-108",
+        "reply": "{\"name\": \"Lina Lambert\", \"role\": \"teacher\", \"city\": \"Tangier\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-109",
+        "reply": "{\"name\": \"Hamza Jaber\", \"role\": \"pharmacist\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "test-110",
+        "reply": "{\"name\": \"Rania Rossi\", \"role\": \"chef\", \"city\": \"Casablanca\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-111",
+        "reply": "{\"name\": \"Felix Tazi\", \"role\": \"accountant\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "test-112",
+        "reply": "{\"name\": \"Samir Urbain\", \"role\": \"lawyer\", \"city\": \"Cairo\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-113",
+        "reply": "{\"name\": \"Nadia Moreau\", \"role\": \"pharmacist\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "test-114",
+        "reply": "{\"name\": \"Aisha Yamani\", \"role\": \"accountant\", \"city\": \"Tunis\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-115",
+        "reply": "{\"name\": \"Daniel Berrada\", \"role\": \"pharmacist\", \"city\": \"Lyon\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-116",
+        "reply": "{\"name\": \"Felix Weber\", \"role\": \"graphic designer\", \"city\": \"Cairo\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-117",
+        "reply": "{\"name\": \"Maya Costa\", \"role\": \"researcher\", \"city\": \"Amsterdam\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-118",
+        "reply": "{\"name\": \"Lucas El Idrissi\", \"role\": \"lawyer\", \"city\": \"Amsterdam\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-119",
+        "reply": "{\"name\": \"Leo Urbain\", \"role\": \"architect\", \"city\": \"Lyon\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-120",
+        "reply": "{\"name\": \"Julia Lambert\", \"role\": \"electrician\", \"city\": \"Dubai\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-121",
+        "reply": "{\"name\": \"Nora Jaber\", \"role\": \"lawyer\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "test-122",
+        "reply": "{\"name\": \"Julia Alaoui\", \"role\": \"architect\", \"city\": \"Tetouan\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-123",
+        "reply": "{\"name\": \"Chloe Haddou\", \"role\": \"electrician\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "test-124",
+        "reply": "{\"name\": \"Mehdi Idrissi\", \"role\": \"electrician\", \"city\": \"Munich\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-125",
+        "reply": "{\"name\": \"Elena Urbain\", \"role\": \"teacher\", \"city\": \"Munich\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-126",
+        "reply": "{\"name\": \"Hugo Urbain\", \"role\": \"civil engineer\", \"city\": \"Paris\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-127",
+        "reply": "{\"name\": \"Amina Yamani\", \"role\": \"bakery owner\", \"city\": \"Vienna\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-128",
+        "reply": "{\"name\": \"Maya Berrada\", \"role\": \"chef\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "test-129",
+        "reply": "{\"name\": \"Omar Naciri\", \"role\": \"bakery owner\", \"city\": \"Paris\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-130",
+        "reply": "{\"name\": \"Rayan Vidal\", \"role\": \"backend developer\", \"city\": \"Paris\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-131",
+        "reply": "{\"name\": \"Tariq Haddad\", \"role\": \"translator\", \"city\": \"Berlin\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-132",
+        "reply": "{\"name\": \"Lina Moreau\", \"role\": \"architect\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "test-133",
+        "reply": "{\"name\": \"Julia Alaoui\", \"role\": \"product manager\", \"city\": \"Tetouan\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-134",
+        "reply": "{\"name\": \"Julia Alaoui\", \"role\": \"researcher\", \"city\": \"Tangier\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-135",
+        "reply": "{\"name\": \"Omar Naciri\", \"role\": \"chef\", \"city\": \"Madrid\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-136",
+        "reply": "{\"name\": \"Rania Petit\", \"role\": \"chef\", \"city\": \"Paris\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-137",
+        "reply": "{\"name\": \"Felix Urbain\", \"role\": \"nurse\", \"city\": \"Lyon\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-138",
+        "reply": "{\"name\": \"Meriem Petit\", \"role\": \"graphic designer\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "test-139",
+        "reply": "{\"name\": \"Rania Saidi\", \"role\": \"nurse\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "test-140",
+        "reply": "{\"name\": \"Bilal Urbain\", \"role\": \"civil engineer\", \"city\": \"Rabat\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-141",
+        "reply": "{\"name\": \"Youssef Jaber\", \"role\": \"data engineer\", \"city\": \"Lille\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-142",
+        "reply": "{\"name\": \"Youssef Naciri\", \"role\": \"backend developer\", \"city\": \"Dubai\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-143",
+        "reply": "{\"name\": \"Hamza Jaber\", \"role\": \"product manager\", \"city\": \"Fes\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-144",
+        "reply": "{\"name\": \"Bilal Garcia\", \"role\": \"electrician\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "test-145",
+        "reply": "{\"name\": \"Chloe Rossi\", \"role\": \"bakery owner\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "test-146",
+        "reply": "{\"name\": \"Karim Ziani\", \"role\": \"accountant\"}",
+        "format_ok": false,
+        "field_acc": 0.6666666666666666
+      },
+      {
+        "id": "test-147",
+        "reply": "{\"name\": \"Rayan Moreau\", \"role\": \"backend developer\", \"city\": \"Berlin\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-148",
+        "reply": "{\"name\": \"Lucas Berrada\", \"role\": \"nurse\", \"city\": \"Lyon\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      },
+      {
+        "id": "test-149",
+        "reply": "{\"name\": \"Emma Idrissi\", \"role\": \"product manager\", \"city\": \"Cairo\"}",
+        "format_ok": true,
+        "field_acc": 1.0
+      }
+    ]
+  }
+}

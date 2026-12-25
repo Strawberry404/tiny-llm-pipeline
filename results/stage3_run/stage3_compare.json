@@ -1,0 +1,38 @@
+[
+  {
+    "split": "val",
+    "metric": "format_ok",
+    "before": 0.0,
+    "after": 1.0
+  },
+  {
+    "split": "val",
+    "metric": "field_acc",
+    "before": 0.8488888888888889,
+    "after": 1.0
+  },
+  {
+    "split": "val",
+    "metric": "loss",
+    "before": 0.2885262034891913,
+    "after": 4.647046697294114e-05
+  },
+  {
+    "split": "test",
+    "metric": "format_ok",
+    "before": 0.006666666666666667,
+    "after": 1.0
+  },
+  {
+    "split": "test",
+    "metric": "field_acc",
+    "before": 0.8422222222222222,
+    "after": 1.0
+  },
+  {
+    "split": "test",
+    "metric": "loss",
+    "before": 0.28671614947654805,
+    "after": 4.3028818998558996e-05
+  }
+]

@@ -131,13 +131,40 @@ def report(model_name, meta, file_gb, loaded_gb=None, ctx=4096, batch=1, bytes_p
     else:
         print("decode speed limit: bandwidth could not be measured (torch or GPU missing)")
 
+
+def calculation_done_by_hand(r , k_v , k_v_heads , out):
+    return r*(k_v_heads*k_v+ out)
+
+def beyond_memory_weights():
+    return True
+# bytes per parameter for each format you can ask for on the command line
+BYTES_PER_PARAM = {
+    "fp32": 4,
+    "fp16": 2,
+    "bf16": 2,
+    "int8": 1,
+    "4bit": 0.5,   # nominal: real 4-bit files are bigger (scales, 16-bit embeddings)
+}
+
 if __name__ == "__main__":
-    from hardware import get_loaded_model_info, get_model_size_gb
+    from hardware import get_loaded_model_info, get_model_size_gb, measure_bandwidth_gb_s
+
     model = sys.argv[1] if len(sys.argv) > 1 else "qwen2.5:1.5b"
-    ctx = int(sys.argv[2]) if len(sys.argv) > 2 else 4096
+    ctx   = int(sys.argv[2]) if len(sys.argv) > 2 else 4096
+    fmt   = sys.argv[3] if len(sys.argv) > 3 else None     # None = what Ollama has
+
+    if fmt is not None and fmt not in BYTES_PER_PARAM:
+        raise SystemExit(f"unknown format '{fmt}', choose from {list(BYTES_PER_PARAM)}")
+
     meta = fetch_metadata(model)
-    file_gb = get_model_size_gb(model)
-    loaded = get_loaded_model_info(model)
-    bw = measure_bandwidth_gb_s()          # measured once, here
+
+    if fmt is None:                                   # real GGUF file in Ollama
+        file_gb = get_model_size_gb(model)
+        loaded  = get_loaded_model_info(model)
+    else:                                             # hypothetical format: pure arithmetic
+        file_gb = weight_memory_gb(meta["params"], BYTES_PER_PARAM[fmt])
+        loaded  = None                                # nothing real to compare with
+
+    bw = measure_bandwidth_gb_s()
     report(model, meta, file_gb, loaded["size_gb"] if loaded else None,
            bandwidth_gb_s=bw, ctx=ctx)

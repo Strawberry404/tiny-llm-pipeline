@@ -5,3 +5,5 @@ stage,format,file_gb,pred_weights_gb,pred_kv_gb,meas_mem_gb,pred_tps,meas_tps,p5
 1,qwen2.5:1.5b Q4_K_M,0.99,0.99,0.059,,285,,,,,"prediction only at ctx 2048; speed ceiling 285 tok/s at 282 GB/s and 339 at 336 GB/s (spec range); the 14 GB/s from memory_calc was CPU bandwidth and is not used"
 1,qwen2.5:1.5b Q4_K_M,0.99,0.99,0.117,,285,,,,,"prediction only at ctx 4096; predicted file+KV 1.10 GB before overhead; speed ceiling 285 to 339 tok/s (spec range)"
 1,qwen2.5:1.5b Q4_K_M,0.99,0.99,0.470,,285,,,,,"prediction only at ctx 16384; predicted file+KV 1.46 GB before overhead; speed ceiling 285 to 339 tok/s (spec range)"
+2,qwen2.5:1.5b FP16 (HF),3.09,3.09,0.059,3.29,93,,,,,"weights 3.088 GB, peak alloc 3.117 GB, whole-GPU delta 3.29 GB (CUDA ctx ~0.20); rough 24-25 tok/s incl. prefill, proper decode tok/s pending; weights_arithmetic wrong in FP16"
+2,qwen2.5:1.5b FP16 (HF),3.09,3.09,0.059,3.29,93,19.2,52.03,62.57,,"p50/p95 = decode ms per token, N=250 greedy, 30 runs; prefill 263 tok p50 82.8 ms p95 133.9 (incl 1 decode step); peak alloc 3.117 GB; 21% of bandwidth ceiling"
