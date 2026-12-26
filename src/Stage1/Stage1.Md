@@ -1,12 +1,18 @@
 
 
-## Why
-Before touching a model, work out on paper what it should cost. Two questions decide almost everything on a small GPU:
-1. **Does it fit?** weights + KV cache + runtime overhead against the VRAM you have.
-2. **How fast can it decode?** Each generated token has to read all the weights from memory once, so decode is
-   memory-bound. The ceiling is `memory bandwidth / bytes of weights read per token`. It is a ceiling, not a prediction.
+## Why this experiment
+**Question:** Can I tell what a model will cost before downloading or running it?
 
-The point of the project is to predict these numbers first and then measure them. This stage builds the tools for that.
+**Why it matters:** A robot or an edge board has fixed memory. I want to choose a model and a format by calculation, not by trial and error.
+
+**What I expected:** Weights plus KV cache give the memory needed, and memory bandwidth divided by weight size gives a ceiling on decode speed. It is a lower bound for memory and an upper bound for speed.
+
+**What depends on the answer:** What fits in 6 GB, and the predictions that Stages 2 and 4 are checked against.
+
+Two checks follow from this:
+1. **Does it fit?** weights + KV cache + runtime overhead against the VRAM you have.
+2. **How fast can it decode?** Each generated token reads all the weights from memory once, so decode is
+   memory-bound. The ceiling is `memory bandwidth / bytes of weights read per token`.
 
 ## How
 - `memory_calc.py`: `weight_memory_gb(params, bytes_per_param)`, `kv_bytes_per_token`, `kv_cache_gb`,

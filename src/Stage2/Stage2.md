@@ -1,9 +1,13 @@
 # Stage 2: FP16 baseline with Transformers
 
-## Why
-Every later number needs a reference. This stage loads the unquantized model (FP16) and measures what the
-RTX 3060 laptop really does: memory, prefill time, decode speed. The Stage 1 calculator gave predictions;
-here they are checked against the machine.
+## Why this experiment
+**Question:** How close does the unoptimized model get to what the calculator predicts?
+
+**Why it matters:** Without a reference, "smaller" or "faster" later means nothing. This run also saves the FP16 answers, so a mistake the model already makes is not blamed on quantization.
+
+**What I expected:** About 3.09 GB of weights, and a decode speed below the ceiling of about 93 tok/s.
+
+**What depends on the answer:** Every later speed, memory and quality comparison. A large gap to the ceiling also shows that the bytes read are not the only cost.
 
 ## How
 - `stage2_fp16_baseline.py` loads `Qwen/Qwen2.5-1.5B-Instruct` in FP16 on the GPU and runs the 5 fixed prompts

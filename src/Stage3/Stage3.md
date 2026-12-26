@@ -1,9 +1,13 @@
 # Stage 3: QLoRA fine-tune for JSON extraction
 
-## Why
-A base model answers "extract the person" in the right spirit but in the wrong shape (it wraps the JSON in a
-code fence), which breaks any program that parses the reply. Fine-tuning is the cheap way to fix the format.
-QLoRA (4-bit base + small LoRA adapter) is what fits training of a 1.5B model into 6 GB of VRAM.
+## Why this experiment
+**Question:** Can a small model be made reliable at one narrow task, trained on a 6 GB GPU?
+
+**Why it matters:** When a program reads the reply (an API, an agent, a robot command parser), a right answer in the wrong shape is a failure. The base model wraps its JSON in a code fence. JSON extraction also scores itself, with no judge model.
+
+**What I expected:** A small LoRA adapter on a 4-bit base (QLoRA) fixes the format and fits in VRAM, where training all the weights would be a much tighter fit.
+
+**What depends on the answer:** Whether there is a model worth compressing and serving. The before/after score is also the quality bar for Stage 4.
 
 ## The task and the data
 Input: a short paragraph about one person, with distractors (a colleague, another city, a company year).

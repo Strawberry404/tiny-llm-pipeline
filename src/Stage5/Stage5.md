@@ -1,10 +1,13 @@
 # Stage 5 (optional): AWQ 4-bit served with vLLM
 
-## Why
-llama.cpp is built for one user on one device. vLLM is built for many users at once: continuous batching and
-PagedAttention keep the GPU busy with several requests per step. This stage measures how total throughput grows
-with the number of simultaneous requests. vLLM does not run natively on Windows, so this ran on a Colab T4.
-For the edge / embodied goal of this project, llama.cpp and ONNX matter more; this stage is for understanding serving.
+## Why this experiment
+**Question:** What happens to speed when many requests arrive at once?
+
+**Why it matters:** One weight read can serve a whole batch of requests, so total throughput and per-user speed should behave differently. llama.cpp on one user does not show this; vLLM is built for it.
+
+**What I expected:** Total tokens per second rises with more simultaneous requests while each user gets slower. The open point was where that stops being cheap.
+
+**What depends on the answer:** Nothing for the edge version of this project. It is here to understand serving. vLLM does not run natively on Windows, so it ran on a Colab T4.
 
 ## How
 - Server: `vllm serve Qwen/Qwen2.5-1.5B-Instruct-AWQ --dtype half --max-model-len 4096 --gpu-memory-utilization 0.85 --port 8000`

@@ -1,9 +1,13 @@
 # Stage 4: merge, convert to GGUF, quantize to Q4_K_M, serve
 
-## Why
-llama.cpp is the runtime for small devices (laptops, edge, robots). It reads GGUF files and runs 4-bit weights
-directly, so it reads about 4x fewer bytes per token than FP16. Decode is memory-bound, so fewer bytes means more
-tokens per second, and the model fits comfortably in 6 GB.
+## Why this experiment
+**Question:** What does shrinking the fine-tuned model for a small device cost in quality, and what does it buy in speed?
+
+**Why it matters:** llama.cpp with GGUF files is how a model runs on laptops and edge devices. A speed gain is only useful if the task still works, so the same test and metrics are run again.
+
+**What I expected:** About 4x fewer bytes read per token than FP16, so much faster decoding, and ideally the same scores as Stage 3.
+
+**What depends on the answer:** Which file gets served. The speed gain came; the quality did not fully hold (see the `city` issue below).
 
 ## How
 1. Merge (`stage4_merge.py`): the LoRA adapter is merged into the FP16 base on the CPU (`results/merged-model-fp16`, 1.5437 B params, 3.10 GB).

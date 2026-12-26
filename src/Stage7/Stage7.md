@@ -1,10 +1,13 @@
 # Stage 7: serve, containerize, test, CI/CD
 
-## Why
-A model that only runs in a notebook is not a product. This stage puts a small HTTP service in front of the model,
-checks every answer before it leaves, packages the service in a container, and adds tests and CI so a stranger can
-clone the repo and trust it. It also deals with the one known weakness of the shipped model: the Q4_K_M version
-sometimes drops the `city` key (Stage 4).
+## Why this experiment
+**Question:** Can the code around an imperfect model make the service reliable, and what does that cost?
+
+**Why it matters:** The fast Q4_K_M model sometimes drops the `city` key (Stage 4). A user of the API only sees whether the answer is complete and how long it took.
+
+**What I expected:** Checking each reply and retrying once, with a correction message, recovers most missing keys at the price of extra latency for those requests.
+
+**What depends on the answer:** Whether Q4_K_M is usable as it is, or whether I need to find the cause and use a larger quantization.
 
 ## Architecture
 ```

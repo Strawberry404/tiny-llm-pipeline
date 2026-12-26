@@ -1,8 +1,13 @@
 # Stage 6: one benchmark table and one trade-off plot
 
-## Why
-Numbers from five stages are only useful side by side. This stage puts every configuration in one CSV with the same
-columns, and draws the picture that answers "which version do I ship?".
+## Why this experiment
+**Question:** Which configuration would I actually ship?
+
+**Why it matters:** Each stage answered a different question. A choice needs speed, memory and quality side by side, on the same hardware where possible.
+
+**What I expected:** A trade-off rather than one winner.
+
+**What depends on the answer:** The model served in Stage 7, and which weakness the API has to cover.
 
 ## How
 - `results/benchmark.csv`: one row per configuration. Columns: stage, config, hardware, file_gb, predicted weights /

@@ -9,6 +9,11 @@ JSON-extraction task, merge, GGUF conversion, Q4_K_M quantization, llama.cpp ser
 validation and retry, Docker, tests and CI. Before each stage the memory and decode speed are predicted from first
 principles (weights, KV cache, memory bandwidth); then the real values are measured and the gap is explained.
 
+## Why this project
+Robots and edge devices run models with little memory and no data centre behind them. This project asks what it
+takes to make a small LLM useful there: what fits, how fast it runs, what compression costs in quality, and whether
+my predictions match the measurements. Each stage write-up starts with the question it tests.
+
 ## Results
 
 Task: extract `{"name", "role", "city"}` from a short paragraph and answer with JSON only (150 test examples).
@@ -31,7 +36,7 @@ Task: extract `{"name", "role", "city"}` from a short paragraph and answer with 
 
 **What I still can't say:** _TODO (write 1 to 2 sentences: e.g. whether the `city` drop comes from quantization or the merge, and how the model does on phrasings it has not seen)._
 
-## The stages (each folder has a write-up: why, how, results)
+## The stages (each write-up: question, method, results)
 
 | Stage | What | Write-up |
 |---|---|---|

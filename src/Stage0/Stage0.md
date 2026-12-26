@@ -1,12 +1,18 @@
-## Why this stage exists
-Every later number (memory, tokens per second) depends on the machine, so the machine is the first thing to pin
-down. Two setup mistakes cost time in this project and are worth checking up front:
+## Why this experiment
+**Question:** Which machine, and which software build, produce my numbers?
+
+**Why it matters:** Memory and tokens per second mean nothing without the hardware behind them. A wrong setup still runs and still prints numbers, just the wrong ones.
+
+**What I expected:** A 6 GB laptop GPU that PyTorch can actually use. Two setup mistakes showed this cannot be assumed:
+
 - **CPU-only torch.** A plain `pip install torch` on Windows installs a CPU build. Training then fails with
   "Torch not compiled with CUDA enabled", and the first bandwidth numbers (13 to 23 GB/s) were the CPU's, not the
   GPU's. Check: `python -c "import torch; print(torch.__version__, torch.cuda.is_available())"` must print `True`
   (no `+cpu` in the version). It happened twice; installing a requirements file can silently replace the CUDA build.
 - **Disk space.** Models are large (FP16 model about 3 GB, merged copy 3 GB, F16 GGUF 3 GB). Plan for 10 GB or more
   and delete intermediates once they are no longer needed.
+
+**What depends on the answer:** Whether any later measurement can be trusted or compared.
 
 ## Current layout
 The layout above was the first plan. The repo now looks like this:
