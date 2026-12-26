@@ -11,9 +11,9 @@ import os, sys, json, gc, time
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 from peft import PeftModel
-from bench_utils import encode, generate, decode
-from eval_utils import score_reply, answer_loss
-from stage3_data import SYSTEM, INSTRUCTION, load_jsonl
+from utils.bench_utils import encode, generate, decode
+from utils.eval_utils import score_reply, answer_loss
+from Stage3.stage3_data import SYSTEM, INSTRUCTION, load_jsonl
 
 MODEL = "Qwen/Qwen2.5-1.5B-Instruct"
 ADAPTER = "results/adapter"

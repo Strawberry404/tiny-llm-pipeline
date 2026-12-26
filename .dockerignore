@@ -1,0 +1,15 @@
+# keep the build context tiny: the model files are mounted, never copied into an image
+.git
+.github
+.venv
+.venv-convert
+.pytest_cache
+**/__pycache__
+results
+data
+notebooks
+tests
+scripts
+*.gguf
+*.safetensors
+*.bin

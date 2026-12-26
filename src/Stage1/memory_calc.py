@@ -90,7 +90,6 @@ def measure_bandwidth_gb_s(size_mb=512, runs=20, warmup=3, device=None):
     bytes_moved = 2 * n
     return bytes_moved / 1e9 / statistics.median(seconds)
 
-
 def decode_speed_limit_tps(bandwidth_gb_s, model_gb):
     """Ceiling on decode tokens/s: every token reads all the weights once."""
     return bandwidth_gb_s / model_gb
@@ -120,14 +119,18 @@ def report(model_name, meta, file_gb, loaded_gb=None, ctx=4096, batch=1, bytes_p
     print(f"KV cache at {ctx} tokens, batch {batch}: {cache:.3f} GB")
     predicted = file_gb + cache
     print(f"predicted without overhead (file + KV cache): {predicted:.2f} GB")
+    
     if loaded_gb is not None:
         print(f"loaded: {loaded_gb:.2f} GB, overhead left unexplained: {loaded_gb - predicted:.2f} GB")
+    
     else:
         print("loaded: model is not loaded in Ollama (run it first to compare)")
+    
     if bandwidth_gb_s:
         limit = decode_speed_limit_tps(bandwidth_gb_s, file_gb)
         print(f"decode speed limit at {bandwidth_gb_s:.0f} GB/s: {limit:.0f} tokens/s "
                 f"(ceiling, assumes the whole model is in VRAM)")
+    
     else:
         print("decode speed limit: bandwidth could not be measured (torch or GPU missing)")
 
@@ -147,7 +150,7 @@ BYTES_PER_PARAM = {
 }
 
 if __name__ == "__main__":
-    from hardware import get_loaded_model_info, get_model_size_gb, measure_bandwidth_gb_s
+    from Stage1.hardware import get_loaded_model_info, get_model_size_gb, measure_bandwidth_gb_s
 
     model = sys.argv[1] if len(sys.argv) > 1 else "qwen2.5:1.5b"
     ctx   = int(sys.argv[2]) if len(sys.argv) > 2 else 4096

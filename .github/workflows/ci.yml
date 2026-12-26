@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install (no torch, no GPU needed)
+        run: pip install -r requirements-api.txt pytest httpx ruff
+      - name: Lint (real bugs only)
+        run: ruff check .
+      - name: Tests
+        run: pytest -v
+
+  docker:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the API image
+        run: docker build -t tiny-llm-api .
+      - name: Start it and check /health
+        run: |
+          docker run -d --name api -p 8000:8000 tiny-llm-api
+          for i in $(seq 1 20); do
+            if curl -fs http://localhost:8000/health | grep -q '"status":"ok"'; then
+              echo "health ok"; exit 0
+            fi
+            sleep 1
+          done
+          docker logs api
+          exit 1

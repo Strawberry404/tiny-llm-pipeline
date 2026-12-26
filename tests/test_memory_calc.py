@@ -1,6 +1,6 @@
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
-import memory_calc as mc
+import Stage1.memory_calc as mc
 
 QWEN = dict(kv_heads=2, head_dim=128, layers=28)   # worked out by hand on paper
 PARAMS = 1_500_000_000

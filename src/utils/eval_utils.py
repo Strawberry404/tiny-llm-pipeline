@@ -1,5 +1,5 @@
 # src/eval_utils.py
-import json, re, torch
+import json, re
 
 def lenient_parse(text):
     """Find a JSON object even inside a code fence or extra chatter."""
@@ -24,9 +24,14 @@ def score_reply(text, reference):
     field_acc = sum(obj.get(k) == v for k, v in reference.items()) / len(reference)
     return format_ok, field_acc
 
-@torch.no_grad()
 def answer_loss(model, tokenizer, messages, answer_text):
     """Cross-entropy on the answer tokens only. Returns (sum_of_loss, n_tokens)."""
+    import torch  # imported here so score_reply / lenient_parse work without torch (CI, API image)
+    with torch.no_grad():
+        return _answer_loss(model, tokenizer, messages, answer_text)
+
+
+def _answer_loss(model, tokenizer, messages, answer_text):
     prompt_ids = tokenizer.apply_chat_template(
         messages, add_generation_prompt=True, return_tensors="pt", return_dict=True)
     full = tokenizer.apply_chat_template(

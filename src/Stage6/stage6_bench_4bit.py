@@ -1,21 +1,30 @@
+import torch
+from peft import PeftModel
+from transformers import AutoModelForCausalLM, BitsAndBytesConfig , AutoTokenizer
 import os, json, time
 import numpy as np
 import torch
-from transformers import AutoTokenizer, AutoModelForCausalLM
-from bench_utils import (load_prompts, encode, generate, decode,
+from utils.bench_utils import (load_prompts, encode, generate, decode,
                          decode_ms_per_token, percentiles)
-
-
 MODEL = "Qwen/Qwen2.5-1.5B-Instruct"
 prompts, settings = load_prompts()
 system, N = settings["system"], settings["max_new_tokens"]
+
+bnb = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
+                         bnb_4bit_compute_dtype=torch.bfloat16)
+base = AutoModelForCausalLM.from_pretrained(MODEL, quantization_config=bnb,
+                                            device_map="cuda", use_kernels=False)
+model = PeftModel.from_pretrained(base, "results/adapter").eval()
+
+
+
+
 
 
 free, total = torch.cuda.mem_get_info()
 used_before = (total - free) / 1e9
 tokenizer = AutoTokenizer.from_pretrained(MODEL)
 t0 = time.perf_counter()
-model = AutoModelForCausalLM.from_pretrained(MODEL, dtype=torch.float16).to("cuda").eval()
 torch.cuda.synchronize()
 
 print(f"load: {time.perf_counter() - t0:.2f} s")
@@ -34,7 +43,7 @@ for pid, text in prompts.items():
     dt, out = generate(model, inputs, N, force=False)
     results.append({"id": pid, "seconds": dt, "text": decode(tokenizer, out, inputs)})
 os.makedirs("results", exist_ok=True)
-json.dump(results, open("results/fp16_outputs.json", "w"), indent=2)
+json.dump(results, open("results/bench_4bit_adapter_outputs.json", "w"), indent=2)
 
 
 # --- benchmark ---

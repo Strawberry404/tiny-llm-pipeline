@@ -1,8 +1,8 @@
 import os, json, time
 import torch
 from transformers import AutoTokenizer, AutoModelForCausalLM
-from bench_utils import encode, generate, decode
-from eval_utils import score_reply, answer_loss
+from utils.bench_utils import encode, generate, decode
+from utils.eval_utils import score_reply, answer_loss
 
 
 MODEL = "Qwen/Qwen2.5-1.5B-Instruct"

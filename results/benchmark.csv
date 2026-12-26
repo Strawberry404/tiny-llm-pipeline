@@ -1,9 +1,7 @@
-stage,format,file_gb,pred_weights_gb,pred_kv_gb,meas_mem_gb,pred_tps,meas_tps,p50_ms,p95_ms,quality,notes
-1,llama3.1:8b Q4_K_M, 4.92, 4.92,0.537,6.24,,,,,,"ctx 4096 assumed (num_ctx not set explicitly); overhead 0.78 GB; ollama ps 21%/79% CPU/GPU so 6.24 is total not GPU only; speed not measured yet (bandwidth run was CPU)"
-1,llama3.1:8b Q4_K_M, 4.92, 4.92,0.268,,,,,,,"prediction only at ctx 2048; model not reloaded"
-1,llama3.1:8b Q4_K_M, 4.92, 4.92,2.147,,,,,,,"prediction only at ctx 16384; predicted total 7.07 GB is above the 6.24 GB loaded so the real ctx was smaller"
-1,qwen2.5:1.5b Q4_K_M,0.99,0.99,0.059,,285,,,,,"prediction only at ctx 2048; speed ceiling 285 tok/s at 282 GB/s and 339 at 336 GB/s (spec range); the 14 GB/s from memory_calc was CPU bandwidth and is not used"
-1,qwen2.5:1.5b Q4_K_M,0.99,0.99,0.117,,285,,,,,"prediction only at ctx 4096; predicted file+KV 1.10 GB before overhead; speed ceiling 285 to 339 tok/s (spec range)"
-1,qwen2.5:1.5b Q4_K_M,0.99,0.99,0.470,,285,,,,,"prediction only at ctx 16384; predicted file+KV 1.46 GB before overhead; speed ceiling 285 to 339 tok/s (spec range)"
-2,qwen2.5:1.5b FP16 (HF),3.09,3.09,0.059,3.29,93,,,,,"weights 3.088 GB, peak alloc 3.117 GB, whole-GPU delta 3.29 GB (CUDA ctx ~0.20); rough 24-25 tok/s incl. prefill, proper decode tok/s pending; weights_arithmetic wrong in FP16"
-2,qwen2.5:1.5b FP16 (HF),3.09,3.09,0.059,3.29,93,19.2,52.03,62.57,,"p50/p95 = decode ms per token, N=250 greedy, 30 runs; prefill 263 tok p50 82.8 ms p95 133.9 (incl 1 decode step); peak alloc 3.117 GB; 21% of bandwidth ceiling"
+stage,config,hardware,file_gb,pred_weights_gb,pred_kv_gb,meas_mem_gb,pred_tps,meas_tps,p50_ms,p95_ms,format_ok_test,field_acc_test,notes
+1,qwen2.5:1.5b Q4_K_M (Ollama stock),RTX 3060 laptop,,,0.059,,,,,,,,"eval rate and ollama ps for this model not recorded yet; KV 0.059 GB predicted at ctx 2048"
+2,qwen2.5:1.5b FP16 (HF Transformers base),RTX 3060 laptop,3.09,3.09,0.059,3.29,93,19.2,52.03,62.57,0.007,0.842,"meas_mem = whole-GPU delta (weights 3.088 GB allocated; peak 3.117 GB); 21% of the bandwidth ceiling; quality = JSON task on the base model (stage3_before.json)"
+3,"4-bit NF4 + LoRA adapter (HF, unmerged)",RTX 3060 laptop,,,,1.362,,8.3,121.14,136.78,1.000,1.000,"bnb dequantizes every step + unmerged LoRA; best quality, slowest"
+4,qwen2.5:1.5b merged + Q4_K_M GGUF (llama.cpp),RTX 3060 laptop (Vulkan),,,,,,77.3,,,0.820,0.940,"meas_tps = server timings during the eval (77.0 val / 77.6 test), not the formal p50/p95 benchmark; fill file_gb from dir results; open issue: drops the city key (51 of 300 replies)"
+4b,qwen2.5:1.5b merged + F16 GGUF (llama.cpp),RTX 3060 laptop (Vulkan),3.1,,,,,,,,,,"not evaluated yet: the one-variable test for the open Stage 4 issue"
+5,Qwen2.5-1.5B-Instruct-AWQ (vLLM stock model),Colab T4 (not comparable),,,,,,135.8,,,,,"meas_tps = 1 request; 1930 tok/s total at 32 concurrent (per user 61 tok/s); stock model so no JSON quality; KV cache log lines not recorded"

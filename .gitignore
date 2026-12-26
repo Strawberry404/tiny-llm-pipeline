@@ -1,6 +1,16 @@
-.venv
-.pytest_cache
-__pycache__
+# environments and caches
+.venv/
+.venv-convert/
+__pycache__/
+.pytest_cache/
 
+# big model files: never commit these (GitHub rejects files over 100 MB)
 *.gguf
 *.safetensors
+*.bin
+results/merged-model-fp16/
+results/adapter/
+results/stage3_run/
+
+# data is rebuilt by scripts/make_dataset.py (seed 42)
+data/*.jsonl

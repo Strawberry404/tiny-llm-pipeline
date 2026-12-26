@@ -1,0 +1,6 @@
+# CI lint: only real bugs (syntax errors, undefined names, broken comparisons).
+# Style rules are off on purpose, so the first push is not red because of old scripts.
+exclude = [".venv", ".venv-convert", "notebooks", "results", "data"]
+
+[lint]
+select = ["E9", "F63", "F7", "F82"]

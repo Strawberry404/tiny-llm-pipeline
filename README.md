@@ -1,20 +1,77 @@
+# Tiny LLM, Real Numbers: Fine-Tune, Quantize, Serve and Benchmark Qwen2.5-1.5B on a 6 GB Laptop GPU
 
+**An end-to-end LLM pipeline on a laptop GPU where every memory and speed number is predicted first, then measured.**
 
-# **Title:** Tiny LLM, Real Numbers: Fine-Tune, Quantize, Serve and Benchmark Qwen2.5-1.5B on a 6 GB Laptop GPU
+[![CI](https://github.com/Strawberry404/tiny-llm-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/Strawberry404/tiny-llm-pipeline/actions)
 
-## **Repo name:** `tiny-llm-pipeline`
+Qwen2.5-1.5B-Instruct goes from training to a service on an RTX 3060 laptop (6 GB VRAM): QLoRA fine-tune for a
+JSON-extraction task, merge, GGUF conversion, Q4_K_M quantization, llama.cpp serving, a FastAPI wrapper with
+validation and retry, Docker, tests and CI. Before each stage the memory and decode speed are predicted from first
+principles (weights, KV cache, memory bandwidth); then the real values are measured and the gap is explained.
 
-### **One-line tagline:** An end-to-end LLM pipeline on a laptop GPU where every memory and speed number is predicted first, then measured.
+## Results
 
-## **Description (README intro or LinkedIn project blurb):**
-This project takes a small open model, Qwen2.5-1.5B-Instruct, through the full path from training to production on an RTX 3060 laptop with 6 GB of VRAM. I fine-tune it with QLoRA on [task], merge the adapter, convert it to GGUF with llama.cpp and quantize it to Q4_K_M. I then serve it behind an API [llama-server / FastAPI]. Before each stage, I predict memory and decode speed from first principles (weights, KV cache, memory bandwidth) with a small calculator, then measure the real values and compare. The benchmark covers FP16, the fine-tuned model and the quantized one, with memory, tokens per second, p50/p95 latency and a quality score, and ends with a tradeoff plot and a decision rule for which version to ship [and why].
+Task: extract `{"name", "role", "city"}` from a short paragraph and answer with JSON only (150 test examples).
 
-## **What it shows (3 to 4 bullets for the top of the README):**
-- Memory math you can check: a calculator for weights and KV cache, validated against measurements, with the gap explained.
-- A proper fine-tuning evaluation: held-out loss before and after, and a check that quality survives quantization.
-- A reproducible benchmark with p50/p95 latency, warm-up and a results table.
-- A served, containerized API and a tests/CI setup [once you've added them].
+| Configuration | Decode tok/s | Memory / file | format_ok | field_acc |
+|---|---|---|---|---|
+| FP16 base, HF Transformers | 19.2 | 3.29 GB | 0.007 | 0.842 |
+| 4-bit NF4 + LoRA adapter, HF | 8.3 | 1.29 GB | **1.000** | **1.000** |
+| Merged + Q4_K_M GGUF, llama.cpp (Vulkan) | **77.3** | 0.99 GB | 0.820 | 0.940 |
 
-### **Tags (for the repo and LinkedIn):** LLM inference, quantization, QLoRA, GGUF, llama.cpp, Hugging Face, PyTorch, Docker, FastAPI, benchmarking.
+- The fine-tune fixes the format: the base model wraps all 150 val replies in a code fence (`format_ok` about 0).
+- The best-quality configuration is the slowest, and the fastest one has a quality gap: the Q4_K_M model sometimes
+  drops the `city` key (51 of 300 replies). The cause is not isolated yet (merge, conversion or quantization).
+- Behind the API (`/extract`, one retry when a key is missing) the Q4_K_M model gives a valid answer with all three fields correct on 100% of val and test; 15 to 19% of requests needed the retry.
+- Full table: `results/benchmark.csv`. Plot: `results/stage6_tradeoff.png`.
+- Stage 5 (vLLM AWQ on a Colab T4) reached 1930 tok/s total at 32 simultaneous requests; it is a different GPU, so it
+  is not in the table above.
 
-Two honest notes. The "predicted first, then measured" angle is what makes this stand out from the many "I quantized a model" repos, so keep it in the title area. And the part about tests, CI and the container depends on the course work reaching the repo, so leave those lines out until they exist.
+**What I'd ship today:** _TODO (write 1 to 2 sentences: which configuration, and why)._
+
+**What I still can't say:** _TODO (write 1 to 2 sentences: e.g. whether the `city` drop comes from quantization or the merge, and how the model does on phrasings it has not seen)._
+
+## The stages (each folder has a write-up: why, how, results)
+
+| Stage | What | Write-up |
+|---|---|---|
+| 0 | Setup and project layout | `src/Stage0/Stage0.md` |
+| 1 | Memory calculator and hardware facts | `src/Stage1/Stage1.Md` |
+| 2 | FP16 baseline: memory, prefill, decode p50/p95 | `src/Stage2/Stage2.md` |
+| 3 | QLoRA fine-tune and evaluation | `src/Stage3/Stage3.md` |
+| 4 | Merge, GGUF, Q4_K_M, llama.cpp, the open `city` issue | `src/Stage4/Stage4.md` |
+| 5 | vLLM + AWQ and concurrency (optional) | `src/Stage5/Stage5.md` |
+| 6 | Benchmark table and trade-off plot | `src/Stage6/Stage6.md` |
+| 7 | API, Docker, tests, CI/CD | `src/Stage7/Stage7.md` |
+
+## Quickstart
+
+```powershell
+# install CUDA torch first (see requirements.txt), then:
+pip install -r requirements.txt
+python scripts/make_dataset.py        # rebuilds data/ (seed 42)
+python -m pytest                      # no GPU needed
+```
+
+Serve and call the model (needs `results/model-q4_k_m.gguf`, not in the repo):
+
+```powershell
+llama.exe serve -m results\model-q4_k_m.gguf --port 8081
+cd src; uvicorn Stage7.app:app --port 8000
+curl.exe -X POST localhost:8000/extract -H "Content-Type: application/json" -d "{\"text\": \"Amina Alaoui works as a nurse. Amina Alaoui lives in Rabat.\"}"
+```
+
+With Docker: `docker build -t tiny-llm-api .`, then see `src/Stage7/Stage7.md`.
+
+## Repo layout
+
+```
+src/Stage0 ... Stage7/   one folder per stage: code + a StageN.md write-up
+src/utils/               bench_utils.py (timing), eval_utils.py (metrics)
+scripts/                 make_dataset.py, prompts.json
+tests/                   pytest (runs without a GPU)
+results/                 benchmark.csv, plots, small result files (model files are git-ignored)
+.github/workflows/       ci.yml (lint, tests, docker build), release.yml (image + release on a v* tag)
+```
+
+Tags: LLM inference, quantization, QLoRA, GGUF, llama.cpp, Hugging Face, PyTorch, Docker, FastAPI, benchmarking.

@@ -1,0 +1,26 @@
+# Two containers: the llama.cpp server (CPU) and the API in front of it.
+#   docker compose up --build
+#   curl -X POST localhost:8000/extract -H "Content-Type: application/json" \
+#        -d '{"text": "Amina Alaoui works as a nurse. Amina Alaoui lives in Rabat."}'
+# The model is mounted from ./results (read-only), never copied into an image.
+# This runs on CPU, so it is slower than your Vulkan llama.exe on the host. To use the host
+# server instead, skip compose and run only the API container (see the Makefile: docker-run).
+services:
+  llama:
+    image: ghcr.io/ggml-org/llama.cpp:server
+    command: ["-m", "/models/model-q4_k_m.gguf", "--alias", "model-q4_k_m",
+              "--host", "0.0.0.0", "--port", "8080", "-c", "4096"]
+    volumes:
+      - ./results:/models:ro
+    ports:
+      - "8081:8080"
+
+  api:
+    build: .
+    environment:
+      LLAMA_URL: http://llama:8080
+      MODEL_NAME: model-q4_k_m
+    ports:
+      - "8000:8000"
+    depends_on:
+      - llama

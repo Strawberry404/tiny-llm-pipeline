@@ -11,7 +11,7 @@ import torch
 from transformers import (AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig,
                           Trainer, TrainerCallback, TrainingArguments)
 from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
-from stage3_data import JsonlDataset, make_collate
+from Stage3.stage3_data import JsonlDataset, make_collate
 
 MODEL = "Qwen/Qwen2.5-1.5B-Instruct"
 SMOKE = "--smoke" in sys.argv

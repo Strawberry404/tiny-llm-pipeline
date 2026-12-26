@@ -13,8 +13,8 @@ import json
 import sys
 import time
 import requests
-from eval_utils import score_reply
-from stage3_data import SYSTEM, INSTRUCTION, load_jsonl
+from utils.eval_utils import score_reply
+from Stage3.stage3_data import SYSTEM, INSTRUCTION, load_jsonl
 
 MAX_NEW = 100
 

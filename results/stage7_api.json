@@ -1,0 +1,16 @@
+{
+  "val": {
+    "n": 150,
+    "valid": 1.0,
+    "needed_retry": 0.15333333333333332,
+    "field_acc": 1.0,
+    "seconds": 773.7
+  },
+  "test": {
+    "n": 150,
+    "valid": 1.0,
+    "needed_retry": 0.18666666666666668,
+    "field_acc": 1.0,
+    "seconds": 806.6
+  }
+}

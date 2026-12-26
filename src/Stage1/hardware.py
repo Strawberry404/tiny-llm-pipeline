@@ -1,20 +1,4 @@
-"""hardware.py: read the facts about this machine that the speed/memory predictions need.
 
-What it gives you (all sizes in decimal GB = 1e9 bytes, same as file sizes and GB/s):
-  get_gpu_info()                 GPU name and VRAM (NVIDIA, through nvidia-smi)
-  get_model_size_gb(x)           exact size of a model file, or of an Ollama model by name
-  get_loaded_model_info(name)    what Ollama currently has loaded (memory used on the GPU)
-  measure_bandwidth_gb_s()       memory bandwidth you can actually get, measured with a big copy
-  report(model)                  prints everything plus the decode speed limit
-
-Nothing here crashes on a machine without an NVIDIA GPU or without Ollama:
-missing facts come back as None, and report() says what is missing.
-
-Usage:
-  python src/hardware.py                    # GPU + bandwidth only
-  python src/hardware.py qwen2.5:1.5b       # plus model size and speed limit (Ollama running)
-  python src/hardware.py path/to/model.gguf
-"""
 import json
 import os
 import shutil

@@ -1,0 +1,5 @@
+# Runtime packages of the API container (src/Stage7). No torch, no transformers: the model
+# runs in the llama.cpp server, this service only talks to it over HTTP.
+fastapi>=0.110
+uvicorn>=0.27
+requests>=2.31

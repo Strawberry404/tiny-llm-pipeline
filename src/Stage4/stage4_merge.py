@@ -1,6 +1,6 @@
 """Stage 4, step 1: merge the LoRA adapter into the FP16 base model and save one normal model.
 
-    python src/stage4_merge.py
+    python src/Stage4/stage4_merge.py
 
 Reads  results/adapter            (from stage3_train.py)
 Writes results/merged-model-fp16  (about 3 GB, delete it after the GGUF conversion)

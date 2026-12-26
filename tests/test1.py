@@ -4,7 +4,7 @@ import sys
 import pytest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
-import hardware  # noqa: E402
+import Stage1.hardware as hardware  # noqa: E402
 
 
 def test_gpu_info_without_nvidia_smi(monkeypatch):
